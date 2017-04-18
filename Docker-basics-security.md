@@ -1,3 +1,6 @@
+<!-- $theme: default -->
+<!-- $size: A4 -->
+
 Docker Security
 =============================
 
@@ -67,8 +70,8 @@ The namespaces that the Linux kernel can manage are:
 
 ## 1.2 Control Groups
 
-This allows us to put various system resources into a group, and apply limits to it,
-like how much disk IO, CPU use, memory use, network use, namespaces, and so on   
+This allows us to put various system resources into a group, and apply limits to it, like how much disk IO, CPU use, memory use, network use, namespaces, and so on
+
 In the case of containers, the resources are those assigned to that container
 
 This ensures that, even if a container is compromised (or just spins out of control), there are limits in place which minimizes the risk of that misbehaved container impacting the host or other containers
@@ -96,9 +99,13 @@ Examples of capabilities are
 * socket access
 * set time
 
+---
+
 It also allows non-root users to be granted extra privileges. A regular user, for instance, could be granted the `net_bind_service` capability and they could bind a service to a privileged port (below 1024)
 
 By default, Docker disallows many root capabilities, including the ability to modify logs, change networking, modify kernel memory, and the catch-all CAP_SYS_ADMIN
+
+---
 
 Examples are
 
@@ -115,6 +122,8 @@ That policy will determine how processes can interact with files, each other, ne
 
 If the foo process, running in the `foo_t` context tries to access, for instance, the directory `/home/user00`, with the label `user_home_dir_t`, even if the permissions are wide open, the policy will stop that access
 
+---
+
 SELinux labels are stored as extended attributes on the filesystem, or in memory
 
 SELinux labels are stored in the format:
@@ -124,6 +133,8 @@ SELinux labels are stored in the format:
 So for the mythical “foo” service, the full syntax for the label of the running process might be:
 
     user_u:object_r:foo_t:s0:c0
+
+---
 
 On a standalone system running Docker, all of the containers run in the same context by default
 
@@ -137,50 +148,27 @@ Each Openshift container runs in its own context, with labels like:
 
 So, even if someone were to gain access to the docker container process on the host, SELinux would prevent them from being able to access other containers, or the host
 
+---
+
 ## 1.5 Inspect Docker related security information
 
-### 1.5.1 What are the SELinux file context labels for Docker process group?
+### 1.5.1 SELinux file context labels for Docker process group
 
 ```bash
 $ sudo semanage fcontext --list | sort | grep docker
 ```
 
-| SELinux File Context                           | File Type        |  Label                                            |
-| ---                                            | :---:            | ---                                               |
-| /etc/docker/certs\.d(/.*)?                     | all files     | system_u:object_r:cert_t:s0 |
-| /etc/docker-latest(/.*)?                       | all files     | system_u:object_r:container_config_t:s0 |
-| /root/\.docker                                 | all files     | system_u:object_r:container_home_t:s0 |
-| /usr/bin/docker-current                        | regular file  | system_u:object_r:container_runtime_exec_t:s0 |
-| /usr/bin/docker-latest                         | regular file  | system_u:object_r:container_runtime_exec_t:s0 |
-| /usr/bin/docker-novolume-plugin                | regular file  | system_u:object_r:container_auth_exec_t:s0 |
-| /usr/bin/docker.*                              | regular file  | system_u:object_r:container_runtime_exec_t:s0 |
-| /usr/lib/docker/docker-novolume-plugin         | regular file  | system_u:object_r:container_auth_exec_t:s0 |
-| /usr/lib/docker/[^/]*plugin                    | regular file  | system_u:object_r:container_runtime_exec_t:s0 |
-| /usr/libexec/docker/docker.*                   | regular file  | system_u:object_r:container_runtime_exec_t:s0 |
-| /usr/libexec/docker/.*                         | regular file  | system_u:object_r:container_runtime_exec_t:s0 |
-| /usr/lib/systemd/system/docker.*               | regular file  | system_u:object_r:container_unit_file_t:s0 |
-| /var/lib/docker(/.*)?                          | all files     | system_u:object_r:container_var_lib_t:s0 |
-| /var/lib/docker/.*/config\.env                 | all files     | system_u:object_r:container_share_t:s0 |
-| /var/lib/docker/containers/.*/hostname         | all files     | system_u:object_r:container_share_t:s0 |
-| /var/lib/docker/containers/.*/hosts            | all files     | system_u:object_r:container_share_t:s0 |
-| /var/lib/docker/containers/.*/.*\.log          | all files     | system_u:object_r:container_log_t:s0 |
-| /var/lib/docker/init(/.*)?                     | all files     | system_u:object_r:container_share_t:s0 | 
-| /var/lib/docker-latest(/.*)?                   | all files     | system_u:object_r:container_var_lib_t:s0 |
-| /var/lib/docker-latest/.*/config\.env          | all files     | system_u:object_r:container_share_t:s0 |
-| /var/lib/docker-latest/containers/.*/hostname  | all files     | system_u:object_r:container_share_t:s0 |
-| /var/lib/docker-latest/containers/.*/hosts     | all files     | system_u:object_r:container_share_t:s0 |
-| /var/lib/docker-latest/containers/.*/.*\.log   | all files     | system_u:object_r:container_log_t:s0 |
-| /var/lib/docker-latest/init(/.*)?              | all files     | system_u:object_r:container_share_t:s0 | 
-| /var/lib/docker-latest/overlay2(/.*)?          | all files     | system_u:object_r:container_share_t:s0 |
-| /var/lib/docker-latest/overlay(/.*)?           | all files     | system_u:object_r:container_share_t:s0 |
-| /var/lib/docker/overlay2(/.*)?                 | all files     | system_u:object_r:container_share_t:s0 |
-| /var/lib/docker/overlay(/.*)?                  | all files     | system_u:object_r:container_share_t:s0 |
-| /var/lib/docker/vfs(/.*)?                      | all files     | system_u:object_r:svirt_sandbox_file_t:s0 |
-| /var/run/docker(/.*)?                          | all files     | system_u:object_r:container_var_run_t:s0 |
-| /var/run/docker-client(/.*)?                   | all files     | system_u:object_r:container_var_run_t:s0 |
-| /var/run/docker\.pid                           | regular file  | system_u:object_r:container_var_run_t:s0 |
-| /var/run/docker/plugins(/.*)?                  | all files     | system_u:object_r:container_plugin_var_run_t:s0 |
-| /var/run/docker\.sock                          | socket        | system_u:object_r:container_var_run_t:s0 |
+|SELinux File Context      |File Type|Label                       |
+| ---                      | :---    | ---                        |
+|/etc/docker/certs\.d(/.*)?|all files|system_u:object_r:cert_t:s0 |
+|/etc/docker-latest(/.*)?  |all files|...:container_config_t:s0   |
+|/root/\.docker            |all files|...:container_home_t:s0     |
+|/var/lib/docker(/.*)?     |all files|...:container_var_lib_t:s0  |
+|/var/lib/docker/vfs(/.*)? |all files|...:svirt_sandbox_file_t:s0 |
+|/var/run/docker(/.*)?     |all files|...:container_var_run_t:s0  |
+|/var/run/docker\.sock     |socket   |...:container_var_run_t:s0  |
+
+---
 
 ## 3.2 Example of the SELinux customization for Docker private registry
 
@@ -240,7 +228,7 @@ For commercial purposes, certificates can be purchased from sources like CA.
 
 ---
 
-* **:exclamation:DON'T**:
+* **:exclamation:<span style="color:red">DON'T</span>**:
   * Download any old container you find on the Internet
   * Run SSH inside the container
     * `docker exec` can be used to ssh to Container
@@ -278,6 +266,8 @@ When content trust is enabled, we can pull only signed images.
 
 When content trust is not enabled, both signed and unsigned images can be pulled.
 
+---
+
 Docker content trust is enabled with
 
     export DOCKER_CONTENT_TRUST=1
@@ -287,22 +277,31 @@ there is a need to enter a passphrase for the root key
 
 ```bash
 $ docker push docker.io/<username>/otherimage:latest
-The push refers to a repository [docker.io/<username>/otherimage] (len: 1)
+The push refers to a repository
+[docker.io/<username>/otherimage] (len: 1)
 a9539b34a6ab: Image successfully pushed
 b3dbab3810fc: Image successfully pushed
-latest: digest: sha256:d2ba1e603661a59940bfad7072eba698b79a8b20ccbb4e3bfb6f9e367ea43939 size: 3346
+latest: digest: sha256:d2ba1e603661a59940bfad707... size: 3346
 Signing and pushing trust metadata
 Enter key passphrase for root key with id a1d96fb:
-Enter passphrase for new repository key with id docker.io/<username>/otherimage (bb045e3):
-Repeat passphrase for new repository key with id docker.io/<username>/otherimage (bb045e3):
+
+Enter passphrase for new repository key with id
+    docker.io/<username>/otherimage (bb045e3):
+
+Repeat passphrase for new repository key with id
+    docker.io/<username>/otherimage (bb045e3):
+
 Finished initializing "docker.io/<username>/otherimage"
 ```
+---
 
 When pushing new image or new image version, publisher needs to enter passphrase for repository key
 
 Docker has also added support for hardware keys using `Yubikey`
 
 Keys should be saved safely and backups should be taken. 
+
+---
 
 ## Docker Content Trust ([URL](https://docs.docker.com/engine/security/trust/content_trust/#image-tags-and-content-trust))
 
@@ -318,27 +317,19 @@ Keys should be saved safely and backups should be taken.
 
 ---
 
-![](https://cdn.rawgit.com/docker/notary/27469f01fe244bdf70f34219616657b336724bc3/docs/images/metadata-sequence.svg)
+![90%](https://cdn.rawgit.com/docker/notary/27469f01fe244bdf70f34219616657b336724bc3/docs/images/metadata-sequence.svg)
+
+---
 
 ## References
 
-* Look at Notary:
-    * [URL](github.com/docker/notary)
-* Read the Docker Content Trust docs:
-    * [URL](docs.docker.com/engine/security/trust/content_trust)
-* Read the spec:
-    * [URL](github.com/theupdateframework/tuf)
-* Docker Security documentation
-  * [URL](https://docs.docker.com/engine/security/security/) 
-* Container namespaces
-  * [URL](http://crosbymichael.com/creating-containers-part-1.html) 
-* Docker Security article series
-  * [URL](https://opensource.com/business/15/3/docker-security-tuning) 
-* Docker Security blog series
-  * [URL](https://sreeninet.wordpress.com/2016/03/06/docker-security-part-1overview/)
-* Docker Security scan
-  * [URL](https://blog.docker.com/2016/05/docker-security-scanning/)
-* Authorization plugin
-  * [URL](https://www.twistlock.com/2016/02/18/docker-authz-plugins-twistlocks-contribution-to-the-docker-community/)
-* Docker talk LinuxCon 2016
-    * [Slides](DockeLinuxCon2016.pdf)
+* Look at Notary [URL](github.com/docker/notary)
+* Read the Docker Content Trust docs [URL](docs.docker.com/engine/security/trust/content_trust)
+* Read the spec [URL](github.com/theupdateframework/tuf)
+* Docker Security documentation [URL](https://docs.docker.com/engine/security/security/) 
+* Container namespaces [URL](http://crosbymichael.com/creating-containers-part-1.html) 
+* Docker Security article series [URL](https://opensource.com/business/15/3/docker-security-tuning) 
+* Docker Security blog series [URL](https://sreeninet.wordpress.com/2016/03/06/docker-security-part-1overview/)
+* Docker Security scan [URL](https://blog.docker.com/2016/05/docker-security-scanning/)
+* Authorization plugin [URL](https://www.twistlock.com/2016/02/18/docker-authz-plugins-twistlocks-contribution-to-the-docker-community/)
+* Docker talk LinuxCon 2016 [Slides](DockeLinuxCon2016.pdf)
