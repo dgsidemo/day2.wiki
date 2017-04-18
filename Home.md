@@ -1,7 +1,7 @@
 <!-- $theme: default -->
 <!-- $size: A4 -->
 
-# DGSI ![](docker-stamp-25pct.png) Training DAY 2
+# DGSI Training DAY 2
 
 * 9:00 - 10:15 *[Presentation]*
   * [**Security+Trust**](Docker-basics-security)
