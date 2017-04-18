@@ -318,7 +318,7 @@ $ chcon -Rt svirt_sandbox_file_t /data/certs
 $ chcon -Rt svirt_sandbox_file_t /data/auth/
 $ chcon -Rt svirt_sandbox_file_t /data/registry
 ```
-:asterisk: chcon - change file security context
+:asterisk: `chcon` - change file security context
 
 ## References
 
