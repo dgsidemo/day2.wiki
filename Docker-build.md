@@ -127,7 +127,10 @@ uid=1000(user00) gid=1000(user00)
 groups=1000(user00),992(dockerroot)
 context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023
 
-$ sudo docker run -d -v `pwd`/www/:/usr/local/apache2/htdocs/ --user 1000:1000 docker.io/httpd
+$ sudo docker run -d \
+       -v `pwd`/www/:/usr/local/apache2/htdocs/ \
+       --user 1000:1000 \
+       docker.io/httpd
 62bdd1bff7035949c21867b7b8721c0dd054b89ca84ded5e03cf27bcf1913f4c
 
 $ sudo docker ps
