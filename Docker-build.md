@@ -21,7 +21,7 @@ drwxr-sr-x. 12 www-data www-data 139 Mar 21 20:50 ..
 -rw-r--r--.  1      501 staff     45 Jun 11  2007 index.html
 ```
 
-You gran the Docker image file into local copy
+Go and grab the Docker image file into local copy
 
 ```bash
 $ sudo docker run --rm -it docker.io/httpd cat htdocs/index.html > index.html
