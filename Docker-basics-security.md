@@ -14,6 +14,8 @@ Docker Security
 
 ---
 
+<!-- footer: Linux Kernel Namespaces -->
+
 ## 1.1 Linux Kernel Namespaces
 
 Namespaces are just a way to make a global resource appear to be unique and isolated
@@ -21,43 +23,37 @@ Namespaces are just a way to make a global resource appear to be unique and isol
 The namespaces that the Linux kernel can manage are:
 
 * Mount namespaces
-  * Mount namespaces allow a container to “think” that a directory which is actually
-    mounted from the host OS is exclusively the container's.
+  * Mount namespaces allow a container to “think” that a directory which is actually   mounted from the host OS is exclusively the container's.
 
 ---
 
 * PID namespaces
   * PID namespaces let the container think it's a new instance of the OS   
     When you start a container on a host, it will get a new process ID   
-    PID namespaces enable the container to “see” the PIDs inside the container as unique,
-    as if the container were its own instance of an OS
+    PID namespaces enable the container to “see” the PIDs inside the container as unique, as if the container were its own instance of an OS
 
 ---
 
 * UTS namespaces
-  * UTS (UNIX Timesharing System) namespaces let the container “think” it's a separate OS,
-    with its own hostname and domain name
+  * UTS (UNIX Timesharing System) namespaces let the container “think” it's a separate OS, with its own hostname and domain name
 
 ---
 
 * Network namespaces
   * Network namespaces allow a container to have its own IP address, independent of that of the host   
-    These addresses are not available from outside of the host, this is private networking similar
-    to that of virtualization   
-    The Docker service sets up an `iptables masquerading` rule so that the container can get to the
-    rest of the Internet
+    These addresses are not available from outside of the host, this is private networking similar to that of virtualization   
+    The Docker service sets up an `iptables masquerading` rule so that the container can get to thes rest of the Internet
 
 ---
 
 * IPC namespaces
   * IPC namespaces do the same thing with inter-process communications   
-    My container has no IPCs mapped, but my host has many
+    My container has no IPCs mapped, but the host has many
 
 ---
 
 * User namespaces
-  * When you start a container, assuming you've added your user to the docker group,
-    you start it as your user account
+  * When you start a container, assuming you've added your user to the docker group, you start it as your user account
     Start the container as `user00`   
     Once the container is started, my user inside the container is root
     This is an example of user namespaces
@@ -67,6 +63,8 @@ The namespaces that the Linux kernel can manage are:
     ```
 
 ---
+
+<!-- footer: Linux Kernel cgroups -->
 
 ## 1.2 Control Groups
 
@@ -84,9 +82,12 @@ Limit
 
 ---
 
+<!-- footer: Linux Kernel Capabilities-->
+
 ## 1.3 Linux Kernel Capabilities
 
-The root user historically had the ability to do anything, once authenticated. Linux capabilities is a set of fine grained controls which allow services or even users with root equivalence to be limited in their scope
+The root user historically had the ability to do anything, once authenticated   
+Linux capabilities is a set of fine grained controls which allow services or even users with root equivalence to be limited in their scope
 
 All capabilities can be seen in
 
@@ -101,7 +102,9 @@ Examples of capabilities are
 
 ---
 
-It also allows non-root users to be granted extra privileges. A regular user, for instance, could be granted the `net_bind_service` capability and they could bind a service to a privileged port (below 1024)
+It also allows non-root users to be granted extra privileges   
+
+A regular user, for instance, could be granted the `net_bind_service` capability and they could bind a service to a privileged port (below 1024)
 
 By default, Docker disallows many root capabilities, including the ability to modify logs, change networking, modify kernel memory, and the catch-all CAP_SYS_ADMIN
 
@@ -113,6 +116,8 @@ Examples are
 * system clock manipulation
 
 ---
+
+<!-- footer: SELinux -->
 
 ## 1.4 SELinux
 
@@ -181,6 +186,8 @@ $ chcon -Rt svirt_sandbox_file_t /data/registry
 
 ---
 
+<!-- footer: Docker daemon -->
+
 ## 1.5 Docker daemon access
 
 Docker engine runs as a daemon and by default listens on the Unix socket
@@ -199,6 +206,8 @@ For testing purposes, Certificates can be generated using Openssl
 For commercial purposes, certificates can be purchased from sources like CA.
 
 ---
+
+<!-- footer: Recommendations -->
 
 # 2 Recommendations
 
@@ -252,6 +261,8 @@ For commercial purposes, certificates can be purchased from sources like CA.
 * Use TLS for remote Docker daemon access
 
 ---
+
+<!-- footer: Docker Trust -->
 
 # 3 Signing of Docker images
 
@@ -320,6 +331,8 @@ Keys should be saved safely and backups should be taken.
 ![90%](https://cdn.rawgit.com/docker/notary/27469f01fe244bdf70f34219616657b336724bc3/docs/images/metadata-sequence.svg)
 
 ---
+
+<!-- footer: References -->
 
 ## References
 
