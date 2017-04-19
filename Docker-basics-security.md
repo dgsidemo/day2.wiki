@@ -36,7 +36,7 @@ The namespaces that the Linux kernel can manage are:
 
 * UTS namespaces
   * UTS (UNIX Timesharing System) namespaces let the container “think” it's a separate OS,
-    with its own hostname and domain name:
+    with its own hostname and domain name
 
 ---
 
@@ -58,7 +58,7 @@ The namespaces that the Linux kernel can manage are:
 * User namespaces
   * When you start a container, assuming you've added your user to the docker group,
     you start it as your user account
-    Start the container as `user00`
+    Start the container as `user00`   
     Once the container is started, my user inside the container is root
     This is an example of user namespaces
   * To use user namespace, Docker daemon needs to be started with
