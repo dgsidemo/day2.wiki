@@ -84,7 +84,8 @@ Let's start the container with the new web content and get its IP address by ins
 $ sudo docker run -d -v `pwd`/www/:/usr/local/apache2/htdocs/ docker.io/httpd
 ddf130f519536c2163faca7e054e5715e0e1c1b89a4e8e1a7e89026b3f8d552a
 
-$ sudo docker network inspect --format='{{json .Containers}}' bridge | json_reformat
+$ sudo docker network inspect --format='{{json .Containers}}' bridge | \
+       json_reformat
 ```
 
 ```json
