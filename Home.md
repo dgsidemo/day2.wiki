@@ -3,7 +3,7 @@
 
 # DGSI Training DAY 2
 
-* 9:00 - 10:15 *[Presentation]*
+* 9:00 - 10:15 *[[Presentation](Docker-basics-security-deck.pdf)]*
   * [**Security+Trust**](Docker-basics-security)
 * 10:15 - 10:30 <span style="color:green">COFFEE BREAK</span>
 * 10:30 - 11:30 *[Hands-on]*
