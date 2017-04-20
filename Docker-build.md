@@ -247,6 +247,13 @@ Hello World from Etat de Geneve!
 </html>
 ```
 
+# References
+
+[Manage data in containers](https://docs.docker.com/engine/tutorials/dockervolumes/)
+
+[Handling Permissions With Docker Volumes](https://denibertovic.com/posts/handling-permissions-with-docker-volumes/)
+
+
 **TA DAAAAAA!**
 
 :+1:
