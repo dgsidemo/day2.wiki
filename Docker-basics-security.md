@@ -80,6 +80,8 @@ Limit
 * Memory
 * IO
 
+:asterisk: **NOTE** : JVM exception: https://goo.gl/fcnsi1
+
 ---
 
 <!-- footer: Linux Kernel Capabilities-->
